@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route Bot — Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <span class="logo">⚡ Route Bot</span>
+    <span id="market-status" class="badge badge-neutral">…</span>
+  </div>
+  <div class="header-right">
+    <span class="label">Dernière mise à jour&nbsp;:</span>
+    <span id="last-update" class="mono">—</span>
+  </div>
+</header>
+
+<!-- KPIs -->
+<section class="kpis">
+  <div class="kpi-card">
+    <div class="kpi-label">Cash disponible</div>
+    <div class="kpi-value mono" id="kpi-cash">—</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">P&amp;L total</div>
+    <div class="kpi-value mono" id="kpi-pnl">—</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Trades exécutés</div>
+    <div class="kpi-value mono" id="kpi-trades">—</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Positions ouvertes</div>
+    <div class="kpi-value mono" id="kpi-positions">—</div>
+  </div>
+</section>
+
+<!-- MAIN GRID -->
+<main class="grid">
+
+  <!-- Positions table -->
+  <div class="card" id="card-positions">
+    <h2>Positions ouvertes</h2>
+    <div class="table-wrap">
+      <table id="positions-table">
+        <thead>
+          <tr>
+            <th>Symbole</th>
+            <th>Prix achat</th>
+            <th>Prix actuel</th>
+            <th>P&amp;L</th>
+            <th>%</th>
+          </tr>
+        </thead>
+        <tbody id="positions-body">
+          <tr><td colspan="5" class="empty">Aucune position ouverte</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- P&L chart -->
+  <div class="card" id="card-chart">
+    <h2>P&amp;L cumulé</h2>
+    <canvas id="pnl-chart"></canvas>
+  </div>
+
+  <!-- Signal feed -->
+  <div class="card" id="card-signals">
+    <h2>Flux de signaux</h2>
+    <div id="signals-feed"></div>
+  </div>
+
+  <!-- Trades history -->
+  <div class="card full-width" id="card-trades">
+    <h2>Historique des trades</h2>
+    <div class="table-wrap">
+      <table id="trades-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Symbole</th>
+            <th>Action</th>
+            <th>Prix</th>
+            <th>Shares</th>
+            <th>Montant</th>
+            <th>P&amp;L</th>
+            <th>Raison</th>
+          </tr>
+        </thead>
+        <tbody id="trades-body">
+          <tr><td colspan="8" class="empty">Aucun trade enregistré</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

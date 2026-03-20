@@ -1,0 +1,205 @@
+/* ============================================================
+   Route Bot — Dark Dashboard Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* --- Reset & base ------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0a0f;
+  --card:      #111118;
+  --border:    #1e1e2e;
+  --text:      #e0e0f0;
+  --muted:     #6b6b8a;
+  --green:     #00ff88;
+  --red:       #ff4455;
+  --blue:      #5865f2;
+  --yellow:    #ffd166;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-ui:   'Inter', system-ui, sans-serif;
+  --radius:    10px;
+  --shadow:    0 2px 16px rgba(0,0,0,.5);
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --- Header ------------------------------------------------- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.logo { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--green); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  margin-left: 12px;
+}
+.badge-green  { background: rgba(0,255,136,.15); color: var(--green); border: 1px solid var(--green); }
+.badge-red    { background: rgba(255,68,85,.15);  color: var(--red);   border: 1px solid var(--red);   }
+.badge-neutral{ background: rgba(255,255,255,.05);color: var(--muted); border: 1px solid var(--border); }
+
+.header-right { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
+
+.mono { font-family: var(--font-mono); }
+.label { color: var(--muted); }
+
+/* --- KPIs --------------------------------------------------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .kpis { grid-template-columns: 1fr; }
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: border-color .2s;
+}
+.kpi-card:hover { border-color: var(--green); }
+
+.kpi-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; }
+
+/* --- Main grid ---------------------------------------------- */
+main.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "positions chart"
+    "signals   signals"
+    "trades    trades";
+  gap: 16px;
+  padding: 0 24px 24px;
+}
+
+@media (max-width: 900px) {
+  main.grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "positions" "chart" "signals" "trades";
+  }
+}
+
+#card-positions { grid-area: positions; }
+#card-chart     { grid-area: chart; }
+#card-signals   { grid-area: signals; }
+#card-trades    { grid-area: trades; }
+
+.full-width { grid-column: 1 / -1; }
+
+/* --- Card --------------------------------------------------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card h2 {
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* --- Tables ------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+}
+thead { color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+th, td { padding: 8px 10px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+tbody tr { border-top: 1px solid var(--border); transition: background .15s; }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+
+.empty { text-align: center; color: var(--muted); padding: 24px; font-family: var(--font-ui); }
+
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+
+/* --- Signal feed -------------------------------------------- */
+#signals-feed { display: flex; flex-direction: column; gap: 8px; }
+
+.signal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  animation: fadeIn .3s ease;
+}
+
+.signal-row .sig-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: .7rem;
+  min-width: 42px;
+  text-align: center;
+}
+.sig-buy  { background: rgba(0,255,136,.2);  color: var(--green); }
+.sig-sell { background: rgba(255,68,85,.2);  color: var(--red);   }
+.sig-hold { background: rgba(255,255,255,.05); color: var(--muted); }
+
+.signal-row .sym { font-weight: 700; min-width: 52px; }
+.signal-row .price { color: var(--text); min-width: 70px; }
+.signal-row .rsi   { color: var(--muted); }
+.signal-row .sent  { margin-left: auto; color: var(--yellow); }
+
+/* Chart */
+#pnl-chart { max-height: 220px; }
+
+/* --- Animations -------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.flash {
+  animation: flash .5s ease;
+}
+@keyframes flash {
+  0%   { color: var(--green); }
+  100% { color: inherit; }
+}
